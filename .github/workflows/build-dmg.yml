@@ -66,8 +66,11 @@ jobs:
           APP="upstream/build/Build/Products/Release/$APP_NAME.app"
           test -d "$APP"
 
-          mkdir -p "$APP/Contents/Resources/zh-Hans.lproj"
-          cp patch/localization/zh-Hans.lproj/*.strings "$APP/Contents/Resources/zh-Hans.lproj/"
+          for LOC in zh-Hans Base en; do
+            mkdir -p "$APP/Contents/Resources/$LOC.lproj"
+            cp patch/localization/zh-Hans.lproj/*.strings "$APP/Contents/Resources/$LOC.lproj/"
+            plutil -lint "$APP/Contents/Resources/$LOC.lproj/Localizable.strings"
+          done
 
           PLIST="$APP/Contents/Info.plist"
           /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
