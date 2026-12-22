@@ -12,6 +12,11 @@
 
 翻译资源位于 `localization/zh-Hans.lproj/`，共 127 条。`scripts/patch_source.py` 负责把少数直接使用 `String` 的菜单标题改为可本地化的 `NSLocalizedString`。
 
+## 下载
+
+- 编译好的安装包：`dist/TRex-2.1.0-zh-CN.dmg`
+- SHA-256：`1f9a71e2686664e56584c219c4dddeaffaea981ce7cd63ca12a1aae6b7e4631a`
+
 ## 构建
 
 工作流 `.github/workflows/build-dmg.yml` 会：
