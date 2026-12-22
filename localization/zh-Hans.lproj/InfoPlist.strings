@@ -1,0 +1,4 @@
+/* Info.plist localization for TRex */
+"NSAppleEventsUsageDescription" = "请允许 TRex 通过 AppleScript 访问“快捷指令”；";
+"NSHumanReadableCopyright" = "版权所有 ©2026 Ameba Labs。保留所有权利。";
+"Extract Text with TRex " = "使用 TRex 提取文字 ";
