@@ -14,7 +14,7 @@
 
 ## 下载
 
-- 编译好的安装包：`dist/TRex-2.1.0-zh-CN.dmg`
+- 安装包单独放在分发仓库：[Bighulu/trex-zh-cn-dmg](https://github.com/Bighulu/trex-zh-cn-dmg/releases)
 - SHA-256：`1f9a71e2686664e56584c219c4dddeaffaea981ce7cd63ca12a1aae6b7e4631a`
 
 ## 构建
