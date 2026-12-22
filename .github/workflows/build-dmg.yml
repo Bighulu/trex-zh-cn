@@ -75,7 +75,10 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string en" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:1 string zh-Hans" "$PLIST"
 
-          codesign --force --deep --sign - "$APP"
+          find "$APP/Contents" \( -type d -name "*.framework" -o -type f -name "*.dylib" \) -print | while read -r item; do
+            codesign --force --sign - "$item" || echo "::warning::Could not sign $item"
+          done
+          codesign --force --sign - "$APP" || echo "::warning::Ad-hoc app signing failed; app will be unsigned"
           codesign --verify --deep --strict "$APP" || true
 
           DMG="$APP_NAME-$VERSION-zh-CN.dmg"
