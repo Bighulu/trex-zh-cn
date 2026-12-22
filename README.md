@@ -18,7 +18,7 @@
 
 1. 拉取上游 v2.1.0 源码并应用汉化补丁
 2. 使用 Xcode 26.0.1 构建通用版（arm64 + x86_64）`TRex.app`
-3. 注入中文资源并 ad-hoc 签名
+3. 注入中文资源（保持整体未签名，避免嵌套框架签名不一致）
 4. 用 `hdiutil` 生成 `TRex-2.1.0-zh-CN.dmg`
 
 ## 安装
@@ -31,7 +31,7 @@
 xattr -dr com.apple.quarantine /Applications/TRex.app
 ```
 
-> 说明：汉化版使用 ad-hoc 签名，未经过 Apple 公证，因此会触发 Gatekeeper 提示。这是预期行为。
+> 说明：汉化版未签名、未经过 Apple 公证，因此会触发 Gatekeeper 提示。这是预期行为。
 
 ## 已知限制
 

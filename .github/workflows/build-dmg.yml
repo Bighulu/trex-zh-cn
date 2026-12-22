@@ -78,11 +78,10 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string en" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:1 string zh-Hans" "$PLIST"
 
-          find "$APP/Contents" \( -type d -name "*.framework" -o -type f -name "*.dylib" \) -print | while read -r item; do
-            codesign --force --sign - "$item" || echo "::warning::Could not sign $item"
-          done
-          codesign --force --sign - "$APP" || echo "::warning::Ad-hoc app signing failed; app will be unsigned"
-          codesign --verify --deep --strict "$APP" || true
+          # The build uses CODE_SIGNING_ALLOWED=NO, so leave all code unsigned
+          # consistently. Re-signing only the outer bundle would invalidate the
+          # nested framework signatures and break launch on macOS.
+          echo "::notice::App is unsigned; users must remove the quarantine attribute."
 
           DMG="$APP_NAME-$VERSION-zh-CN.dmg"
           hdiutil create -volname "TRex 汉化版" -srcfolder "$APP" -ov -format UDZO "$DMG"
